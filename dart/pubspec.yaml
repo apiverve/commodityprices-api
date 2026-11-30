@@ -1,0 +1,16 @@
+name: apiverve_commodityprices
+description: "Commodity Prices returns the World Bank Pink Sheet's monthly average price for 58 agricultural, fertilizer and base metal commodities: copper, aluminum, nickel, zinc, tin, iron ore, wheat, maize, rice, soybeans, coffee, cocoa, sugar, cotton, palm oil, urea and more. Each price comes with the previous month, the monthly change, the year-over-year change and the 12-month range, with monthly history back to 1960."
+version: 1.2.7
+homepage: https://apiverve.com/marketplace/commodityprices?utm_source=dart&utm_medium=referral&utm_content=homepage
+repository: https://github.com/apiverve/commodityprices-api/tree/main/dart
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  http: ^1.1.0
+  http_parser: ^4.0.0
+
+dev_dependencies:
+  lints: ^3.0.0
+  test: ^1.24.0
