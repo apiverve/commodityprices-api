@@ -1,0 +1,145 @@
+openapi: 3.0.4
+info:
+  title: Commodity Prices
+  description: >-
+    Commodity Prices returns the World Bank Pink Sheet's monthly average price
+    for 58 agricultural, fertilizer and base metal commodities: copper,
+    aluminum, nickel, zinc, tin, iron ore, wheat, maize, rice, soybeans, coffee,
+    cocoa, sugar, cotton, palm oil, urea and more. Each price comes with the
+    previous month, the monthly change, the year-over-year change and the
+    12-month range, with monthly history back to 1960.
+  termsOfService: https://apiverve.com/terms/
+  contact:
+    name: APIVerve Support
+    email: hello@apiverve.com
+    url: https://apiverve.com/contact
+  version: 1.0.0
+externalDocs:
+  description: Learn more about APIVerve
+  url: https://docs.apiverve.com?utm_source=openapi
+servers:
+  - url: https://api.apiverve.com/
+paths:
+  /v1/commodityprices:
+    get:
+      summary: Commodity Prices
+      description: >-
+        Get the latest or a past monthly price for one or more commodities, with
+        monthly and yearly change, 12-month range and optional monthly history.
+      operationId: commodityprices
+      parameters:
+        - name: commodity
+          in: query
+          schema:
+            type: string
+          required: false
+          description: >-
+            Commodity id or common name, a comma-separated list (paid plans), or
+            all (paid plans). Metals: aluminum, copper, lead, nickel, tin, zinc,
+            iron_ore. Grains: wheat_hrw, wheat_srw, maize, rice_thai_5,
+            rice_thai_25, rice_thai_a1, rice_vietnam_5, barley, sorghum. Oils
+            and meals: soybeans, soybean_oil, soybean_meal, palm_oil,
+            palm_kernel_oil, coconut_oil, rapeseed_oil, sunflower_oil,
+            groundnuts, groundnut_oil, fish_meal. Beverages: coffee_arabica,
+            coffee_robusta, cocoa, tea, tea_colombo, tea_kolkata, tea_mombasa.
+            Other food: sugar, sugar_us, sugar_eu, banana_us, banana_europe,
+            orange, beef, chicken, lamb, shrimp. Raw materials: cotton,
+            rubber_tsr20, rubber_rss3, tobacco, logs_cameroon, logs_malaysia,
+            sawnwood_cameroon, sawnwood_malaysia, plywood. Fertilizers: urea,
+            dap, tsp, phosphate_rock, potassium_chloride. Common names work too:
+            corn, wheat, rice, coffee, aluminium, potash.
+          example: copper
+        - name: group
+          in: query
+          schema:
+            type: string
+          required: false
+          description: >-
+            Every commodity in a group instead of a commodity list (paid plans):
+            base_metals, grains, oils_and_meals, beverages, other_food,
+            raw_materials, timber or fertilizers.
+          example: base_metals
+        - name: unit
+          in: query
+          schema:
+            type: string
+          required: false
+          description: >-
+            Mass unit to price per: metric_ton, kg, lb, short_ton or long_ton.
+            Applies to commodities published per metric ton or per kilogram; the
+            others keep their published unit. Defaults to each commodity's
+            published unit.
+          example: lb
+        - name: month
+          in: query
+          schema:
+            type: string
+          required: false
+          description: >-
+            Month to look up (YYYY-MM), back to 1960-01. Omit for the latest
+            month.
+          example: 2024-06
+        - name: history
+          in: query
+          schema:
+            type: integer
+          required: false
+          description: Months of history to include, ending at the returned month (1-240).
+          example: 12
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    description: status
+                  error:
+                    type: string
+                    description: error
+                  data:
+                    type: object
+                    description: data
+              example:
+                status: ok
+                error: null
+                data:
+                  count: 1
+                  month: 2026-10
+                  prices:
+                    - commodity: copper
+                      name: Copper
+                      group: base_metals
+                      month: 2026-10
+                      price: 14508
+                      currency: USD
+                      unit: metric_ton
+                      publishedUnit: metric_ton
+                      previousMonth: 2026-09
+                      previousPrice: 14474
+                      change: 34
+                      changePercent: 0.23
+                      changeDirection: up
+                      yearAgoPrice: 10740
+                      yearOverYearPercent: 35.08
+                      high12m: 14508
+                      high12mMonth: 2026-10
+                      low12m: 10812
+                      low12mMonth: 2025-11
+        '401':
+          description: Your request was not authorized, or your API Key was invalid
+        '404':
+          description: Requested resource was not found
+        '500':
+          description: A server error has occurred, try again later
+components:
+  securitySchemes:
+    api_key:
+      type: apiKey
+      name: x-api-key
+      in: header
+security:
+  - api_key: []
